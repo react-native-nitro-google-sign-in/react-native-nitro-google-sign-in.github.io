@@ -34,8 +34,10 @@ const sidebars: SidebarsConfig = {
       label: 'Guides',
       items: [
         'guide/usage',
+        'guide/web',
         'guide/api-reference',
         'guide/google-sign-in-button',
+        'guide/buttons',
         'guide/troubleshooting',
       ],
     },

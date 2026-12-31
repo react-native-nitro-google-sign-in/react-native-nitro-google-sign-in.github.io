@@ -11,6 +11,7 @@ slug: /intro
 | -------- | ------------ |
 | **Android** | [Credential Manager](https://developer.android.com/identity/sign-in/credential-manager-siwg-implementation) + Google ID (`GetGoogleIdOption` / `GetSignInWithGoogleOption`) |
 | **iOS** | [Google Sign-In SDK for iOS](https://developers.google.com/identity/sign-in/ios) (`restorePreviousSignIn`, interactive `signIn`) |
+| **Web** | [Google Identity Services](https://developers.google.com/identity/gsi/web) (One Tap, OAuth popup) — see [Web](/docs/guide/web) |
 
 ## Why this module?
 

@@ -13,6 +13,8 @@ Complete TypeScript surface exported from `react-native-nitro-google-signin`. Fo
 | `GoogleOneTapSignIn` | object | Main API (Universal / One Tap sign-in) |
 | `GoogleSignInButton` | component | Native branded sign-in button (HybridView) |
 | `GoogleSignInButtonHost` | component | Low-level Nitro host (same tree as `GoogleSignInButton`) |
+| `GoogleLogoButton` | component | Custom-drawn button, logo without a background box; light / dark / neutral. All platforms — see [Buttons](/docs/guide/buttons#googlelogobutton) |
+| `WebGoogleSigninButton` | component | Google's official button on web; renders `null` on iOS and Android — see [Buttons](/docs/guide/buttons#webgooglesigninbutton) |
 | `useGoogleSignInFromButton` | hook | Sign-in cascade for custom UI |
 | `GOOGLE_SIGN_IN_BUTTON_HEIGHT` | const | `48` — recommended button height (pt/dp) |
 | `GOOGLE_SIGN_IN_BUTTON_WIDTH` | const | `{ standard: 230, wide: 312, icon: 48 }` intrinsic widths (dp) |
@@ -44,6 +46,9 @@ Complete TypeScript surface exported from `react-native-nitro-google-signin`. Fo
 | `GoogleSignInButtonViewProps` | type | Low-level HybridView props |
 | `GoogleSignInButtonViewMethods` | type | Low-level HybridView methods |
 | `GoogleSignInButtonRef` | type | `hybridRef` callback type |
+| `GoogleSignInButtonWebOptions` | type | Web-only button options (`webOptions` prop) |
+| `GoogleLogoButtonProps` | type | `{ label?, variant?, shape?, theme?, textStyle? }` (plus `PressableProps`) |
+| `WebGoogleSigninButtonProps` | type | `GoogleSignInButtonWebOptions & { onError? }` |
 
 `UseGoogleSignInFromButtonOptions` is used by `useGoogleSignInFromButton` but not re-exported from the package root — see [useGoogleSignInFromButton](#usegooglesigninfrombutton).
 
@@ -85,6 +90,7 @@ Singleton-style object backed by the Nitro hybrid `NitroGoogleSignin`. Call **`c
 | -------- | -------- |
 | **Android** | Resolves if Play Services available; throws `GoogleSignInError` with `PLAY_SERVICES_NOT_AVAILABLE` otherwise. |
 | **iOS** | Resolves immediately (no-op). |
+| **Web** | Loads Google's script and resolves; throws `PLAY_SERVICES_NOT_AVAILABLE` if it can't load (a later call retries). |
 
 ---
 
@@ -487,11 +493,17 @@ try {
 
 ## `GoogleSignInButton`
 
-Native branded sign-in button as a Nitro **HybridView** (`GIDSignInButton` on iOS; in-process Play services branding assets on Android). See [Google Sign-In button](/docs/guide/google-sign-in-button).
+Native branded sign-in button as a Nitro **HybridView** (`GIDSignInButton` on iOS; in-process Play services branding assets on Android). On **web** it renders Google's official button (tune it with `webOptions`). See [Google Sign-In button](/docs/guide/google-sign-in-button) and [Buttons](/docs/guide/buttons).
 
 ### `GoogleSignInButtonProps`
 
 Combines native view props, React Native `ViewProps` subset, and sign-in callbacks.
+
+#### Web (`webOptions`)
+
+| Prop | Type | Description |
+| ---- | ---- | ----------- |
+| `webOptions` | `GoogleSignInButtonWebOptions` | **Web only** (ignored on iOS/Android): `type`, `theme`, `size`, `text`, `shape`, `width`, `locale`, `logoAlignment`. See [`WebGoogleSigninButton`](/docs/guide/buttons#webgooglesigninbutton). On web `colorScheme`, `signInBehavior` and `loading` are ignored. |
 
 #### Sign-in & callbacks
 
