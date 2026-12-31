@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # Google Sign-In button
 
-Native branded button exposed as a Nitro HybridView:
+Native branded button exposed as a Nitro HybridView (on **web** it renders Google's official button — see [Web](/docs/guide/web) and [Buttons](/docs/guide/buttons)):
 
 - **iOS:** `GIDSignInButton`
 - **Android:** in-process button using Play services branding assets (localized strings + official drawables). Does **not** embed the Dynamite-backed `com.google.android.gms.common.SignInButton`, which can lay out correctly but paint blank on some Android / Play services versions.
